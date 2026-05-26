@@ -1,7 +1,17 @@
-# Memory Keeper – AI-Assisted Digital Diary
+## 🧠 Memory Keeper – AI‑Assisted Digital Diary
 
-Memory Keeper is a full-stack web application that allows users to write, store, and revisit daily journal entries in a warm, vintage-style digital diary.  
-The project combines modern web technologies with AI-assisted features such as voice input and mood detection to enhance personal reflection and memory keeping.
+![AI Powered](https://img.shields.io/badge/AI-Powered-blue)
+![Full Stack](https://img.shields.io/badge/Full--Stack-App-green)
+![Voice Input](https://img.shields.io/badge/Voice-Enabled-orange)
+![Mood Detection](https://img.shields.io/badge/Mood-Aware-purple)
+![Status](https://img.shields.io/badge/Status-Active-success)
+
+> A modern digital diary enhanced with AI to capture, understand, and revisit personal memories.
+
+Memory Keeper is a thoughtfully designed full-stack web application that enables users to write, store, and revisit daily journal entries in a warm, vintage-inspired interface.
+
+By integrating intelligent features such as **voice input** and **AI-driven mood detection**, the platform transforms journaling into a more intuitive and emotionally aware experience—helping users not only record memories but also gain meaningful insights over time.
+
 
 ---
 
