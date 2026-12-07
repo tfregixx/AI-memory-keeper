@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="frontend/public/logo.svg" alt="Memory Keeper logo" width="100" />
+</p>
+
 ## 🧠 Memory Keeper – AI‑Assisted Digital Diary
 
 ![AI Powered](https://img.shields.io/badge/AI-Powered-blue)
