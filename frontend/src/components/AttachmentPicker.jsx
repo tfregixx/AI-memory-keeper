@@ -3,8 +3,9 @@ import React from "react";
 export default function AttachmentPicker({ onAttach }) {
   return (
     <div style={{ marginTop: 8 }}>
-      <label className="small">Attach photo or video</label>
+      <label className="small" htmlFor="attachment-file">Attach photo or video</label>
       <input
+        id="attachment-file"
         type="file"
         accept="image/*,video/*"
         onChange={e => {

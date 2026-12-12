@@ -1,5 +1,6 @@
 // RecommenderPanel.jsx
 import React, { useState } from 'react';
+import { API_URL } from '../config';
 
 export default function RecommenderPanel() {
   const [prompts, setPrompts] = useState([]);
@@ -8,7 +9,7 @@ export default function RecommenderPanel() {
   async function fetchPrompts() {
     setLoading(true);
     try {
-      const resp = await fetch('/api/ai/recommend', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({limit: 8}) });
+      const resp = await fetch(`${API_URL}/api/ai/recommend`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({limit: 8}) });
       const j = await resp.json();
       setPrompts(j.prompts || []);
     } catch (e) {
@@ -22,7 +23,7 @@ export default function RecommenderPanel() {
   return (
     <div className="card">
       <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
-        <strong>Writing Prompts</strong>
+        <h2 style={{ margin: 0, fontSize: '1.17em' }}>Writing Prompts</h2>
         <button className="button secondary" onClick={fetchPrompts} disabled={loading}>{loading ? 'Thinking...' : 'Suggest'}</button>
       </div>
 

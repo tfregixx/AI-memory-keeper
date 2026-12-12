@@ -7,16 +7,18 @@ import "./index.css";
 export default function App() {
   return (
     <div className="container">
-      <header className="header">
-        <img src="/logo.png" className="logo" />
-        <h1>Memory Keeper</h1>
-        <p className="subtitle">The moments. The memories. The pain. The happiness.</p>
-      </header>
+      <main className="page-content">
+        <header className="header">
+          <img src="/images/logo.png" className="logo" alt="AI Memory Keeper logo" width="120" height="120" />
+          <h1>Memory Keeper</h1>
+          <p className="subtitle">The moments. The memories. The pain. The happiness.</p>
+        </header>
 
-      <MemoryForm />
-      <AICompanion />
-      <CalendarRecap />
-      <MemoryList />
+        <MemoryForm />
+        <AICompanion />
+        <CalendarRecap />
+        <MemoryList />
+      </main>
 
       <footer>
         Founded by Preethi Regina  — Since 2025

@@ -7,18 +7,21 @@ export default function MemoryForm() {
 
   return (
     <div className="card">
-      <h3>Write a Memory</h3>
+      <h2>Write a Memory</h2>
 
+      <label htmlFor="memory-text">Write your memory</label>
       <textarea
+        id="memory-text"
         placeholder="Dear memory…"
         value={text}
         onChange={e => setText(e.target.value)}
       />
 
-      <input type="file" accept="image/*" onChange={e => setPhoto(e.target.files[0])} />
+      <label htmlFor="memory-photo">Add a photo</label>
+      <input id="memory-photo" type="file" accept="image/*" onChange={e => setPhoto(e.target.files[0])} />
 
-      <label>Lock until date (optional)</label>
-      <input type="date" value={lockUntil} onChange={e => setLockUntil(e.target.value)} />
+      <label htmlFor="memory-lock-date">Lock until date (optional)</label>
+      <input id="memory-lock-date" type="date" value={lockUntil} onChange={e => setLockUntil(e.target.value)} />
 
       <button className="button">Keep this</button>
     </div>

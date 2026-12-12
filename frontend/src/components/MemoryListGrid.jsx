@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import MemoryDetail from "./MemoryDetail";
+import { API_URL } from "../config";
 
 export default function MemoryListGrid() {
   const [memories, setMemories] = useState([]);
@@ -7,10 +8,10 @@ export default function MemoryListGrid() {
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  async function fetchList() {
+  async function fetchList(searchTerm = q) {
     setLoading(true);
     try {
-      const url = q ? `http://localhost:4000/api/memories?q=${encodeURIComponent(q)}` : "http://localhost:4000/api/memories";
+      const url = searchTerm ? `${API_URL}/api/memories?q=${encodeURIComponent(searchTerm)}` : `${API_URL}/api/memories`;
       const res = await fetch(url);
       const data = await res.json();
       setMemories(Array.isArray(data) ? data : []);
@@ -24,7 +25,7 @@ export default function MemoryListGrid() {
 
   async function toggleFavorite(id) {
     try {
-      await fetch(`http://localhost:4000/api/memories/${id}/favorite`, { method: "PUT" });
+      await fetch(`${API_URL}/api/memories/${id}/favorite`, { method: "PUT" });
       setMemories(prev => prev.map(m => m.id === id ? { ...m, favorite: m.favorite ? 0 : 1 } : m));
     } catch (e) { console.error(e); fetchList(); }
   }
@@ -38,11 +39,12 @@ export default function MemoryListGrid() {
   return (
     <div>
       <div style={{display:"flex", gap:8, marginBottom:12, alignItems:"center"}}>
-        <input className="input" placeholder="Search memories..." value={q} onChange={e => setQ(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") fetchList(); }} style={{flex:1}}/>
+        <input className="input" aria-label="Search memories" placeholder="Search memories..." value={q} onChange={e => setQ(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") fetchList(); }} style={{flex:1}}/>
         <button className="button" onClick={fetchList}>Search</button>
-        <button className="button secondary" onClick={()=>{ setQ(""); fetchList(); }}>Clear</button>
+        <button className="button secondary" onClick={()=>{ setQ(""); fetchList(""); }}>Clear</button>
       </div>
 
+      <h2 className="section-title">Your Memories</h2>
       <div className="memory-grid">
         {loading && <div className="muted">Loading...</div>}
         {!loading && memories.length === 0 && <div className="muted">No memories yet</div>}
@@ -50,7 +52,7 @@ export default function MemoryListGrid() {
         {memories.map(m => (
           <article key={m.id} className="memory-card card">
             <div className="polaroid">
-              {m.image ? <img src={m.image} alt={m.title || "photo"} /> : <div style={{width:150,height:110,display:"flex",alignItems:"center",justifyContent:"center",color:"#b79a7f"}}>No photo</div>}
+              {m.image ? <img src={m.image.startsWith("/") ? `${API_URL}${m.image}` : m.image} alt={m.title ? `Photo attached to ${m.title}` : "Attached memory photo"} width="600" height="400" /> : <div style={{width:150,height:110,display:"flex",alignItems:"center",justifyContent:"center",color:"var(--ink)"}}>No photo</div>}
             </div>
 
             <div className="memory-meta">
@@ -68,7 +70,7 @@ export default function MemoryListGrid() {
                     </div>
 
                     <div style={{display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8}}>
-                      <button onClick={() => toggleFavorite(m.id)} className={`star-btn ${m.favorite ? "fav" : ""}`} title={m.favorite ? "Unfavorite" : "Favorite"}>★</button>
+                      <button onClick={() => toggleFavorite(m.id)} className={`star-btn ${m.favorite ? "fav" : ""}`} title={m.favorite ? "Unfavorite" : "Favorite"} aria-label={m.favorite ? "Remove from favorites" : "Add to favorites"}>★</button>
                       <div className="memory-time">{m.created_at ? new Date(m.created_at).toLocaleDateString() : ""}</div>
                     </div>
                   </div>

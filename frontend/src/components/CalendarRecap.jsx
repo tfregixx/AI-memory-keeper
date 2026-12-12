@@ -1,7 +1,7 @@
 export default function CalendarRecap() {
   return (
     <div className="card">
-      <h3 style={{ marginBottom: 8 }}>📅 Memory Calendar</h3>
+      <h2 style={{ marginBottom: 8 }}>📅 Memory Calendar</h2>
       <p style={{ opacity: 0.75 }}>
         Your memories will slowly gather here, day by day,
         like dates written in an old diary.

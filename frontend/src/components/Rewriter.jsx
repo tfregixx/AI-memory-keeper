@@ -1,5 +1,6 @@
 // frontend/src/components/Rewriter.jsx
 import React, { useState } from 'react';
+import { API_URL } from '../config';
 
 /*
  Rewriter.jsx
@@ -90,7 +91,7 @@ export default function Rewriter({ memory, onSaved }) {
     setErrorText('');
     setResult('');
     try {
-      const data = await safeFetchJson('/api/ai/rewrite', { text: memory.text, style });
+      const data = await safeFetchJson(`${API_URL}/api/ai/rewrite`, { text: memory.text, style });
       const rewritten = data.rewritten || data.result || '';
       setResult(rewritten.trim());
     } catch (err) {
@@ -116,7 +117,7 @@ export default function Rewriter({ memory, onSaved }) {
     setErrorText('');
     setResult('');
     try {
-      const data = await safeFetchJson('/api/ai/redact', { text: memory.text });
+      const data = await safeFetchJson(`${API_URL}/api/ai/redact`, { text: memory.text });
       const redacted = data.redacted || data.redact || '';
       if (redacted) setResult(redacted);
       else setResult(JSON.stringify(data, null, 2));
@@ -134,7 +135,7 @@ export default function Rewriter({ memory, onSaved }) {
     if (!result) return alert('No result to save');
     try {
       setLoading(true);
-      const resp = await fetch(`http://localhost:4000/api/memories/${memory.id}`, {
+      const resp = await fetch(`${API_URL}/api/memories/${memory.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: result, tags: memory.tags }),
@@ -155,7 +156,7 @@ export default function Rewriter({ memory, onSaved }) {
 
   return (
     <div className="card" style={{ marginTop: 8 }}>
-      <strong>Rewrite / Redact</strong>
+      <h2 style={{ margin: 0, fontSize: '1.17em' }}>Rewrite / Redact</h2>
 
       <div style={{ marginTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <button className="button" onClick={() => callRewrite('Make poetic and slightly longer')} disabled={loading}>
@@ -183,7 +184,7 @@ export default function Rewriter({ memory, onSaved }) {
       ) : null}
 
       <div style={{ marginTop: 10 }}>
-        <textarea readOnly value={result} className="input" rows={8} placeholder="Result will appear here..." />
+        <textarea readOnly aria-label="Rewrite or redaction result" value={result} className="input" rows={8} placeholder="Result will appear here..." />
       </div>
 
       <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>

@@ -1,5 +1,6 @@
 // WeeklyDigest.jsx
 import React, { useState } from 'react';
+import { API_URL } from '../config';
 
 export default function WeeklyDigest() {
   const [digest, setDigest] = useState(null);
@@ -8,7 +9,7 @@ export default function WeeklyDigest() {
   async function fetchDigest() {
     setLoading(true);
     try {
-      const resp = await fetch('/api/ai/weekly_summary', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ days: 7 })});
+      const resp = await fetch(`${API_URL}/api/ai/weekly_summary`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ days: 7 })});
       const j = await resp.json();
       setDigest(j);
     } catch (e) {
@@ -22,7 +23,7 @@ export default function WeeklyDigest() {
   return (
     <div className="card">
       <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
-        <strong>Weekly Reflection</strong>
+        <h2 style={{ margin: 0, fontSize: '1.17em' }}>Weekly Reflection</h2>
         <button className="button secondary" onClick={fetchDigest} disabled={loading}>{loading ? 'Generating...' : 'Generate'}</button>
       </div>
 

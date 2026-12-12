@@ -51,6 +51,12 @@ body::before {
   gap: 32px;
 }
 
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
 /* Header */
 .header {
   text-align: center;
@@ -58,6 +64,8 @@ body::before {
 
 .logo {
   width: 120px;
+  height: 120px;
+  object-fit: contain;
   margin-bottom: 10px;
 }
 
@@ -78,6 +86,15 @@ body::before {
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 10px 28px var(--shadow);
+}
+
+.card h2 {
+  font-size: 1.17em;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.17em;
 }
 
 /* Inputs */
@@ -138,14 +155,13 @@ textarea {
 
 /* Locked */
 .locked {
-  opacity: 0.5;
   pointer-events: none;
 }
 
 /* Footer */
 footer {
   text-align: center;
-  opacity: 0.6;
+  color: var(--ink);
   font-size: 14px;
   margin-top: 60px;
 }

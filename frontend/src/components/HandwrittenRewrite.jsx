@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_URL } from "../config";
 
 export default function HandwrittenRewrite({ text = "", onDone }) {
   const [loading, setLoading] = useState(false);
@@ -8,7 +9,7 @@ export default function HandwrittenRewrite({ text = "", onDone }) {
   async function generate() {
     setError(''); setLoading(true);
     try {
-      const res = await fetch('http://localhost:4000/api/rewrite', {
+      const res = await fetch(`${API_URL}/api/rewrite`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text })
       });
       const data = await res.json();
@@ -23,7 +24,7 @@ export default function HandwrittenRewrite({ text = "", onDone }) {
   return (
     <div style={{ borderTop: '1px dashed rgba(120,90,60,0.08)', paddingTop: 12 }}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <div style={{ fontWeight: 700 }}>AI Handwritten Rewrite</div>
+        <h2 style={{ fontSize: '1.17em', margin: 0 }}>AI Handwritten Rewrite</h2>
         <div className="muted" style={{ marginLeft: 6 }}>Warm vintage tone</div>
         <div style={{ marginLeft: 'auto' }}>
           <button className="button" onClick={generate} disabled={loading}>{loading ? 'Generating...' : 'Generate'}</button>

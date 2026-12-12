@@ -24,7 +24,7 @@ export default function VoiceRecorder() {
   }, []);
 
   return (
-    <button className="button secondary" onClick={() => window.startVoice?.()}>
+    <button className="button secondary" aria-label="Dictate memory with voice input" onClick={() => window.startVoice?.()}>
       🎙️ Dictate Memory
     </button>
   );

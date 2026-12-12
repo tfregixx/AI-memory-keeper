@@ -9,7 +9,7 @@ export default function MemoryCalendar({ memories }) {
 
   return (
     <div className="card">
-      <strong>Memory Recap</strong>
+      <h2>Memory Recap</h2>
       {Object.entries(grouped).map(([d, c]) => (
         <div key={d} className="small">
           {d} — {c} memory{c > 1 ? "ies" : ""}
