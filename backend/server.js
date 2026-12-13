@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const sqlite3 = require("sqlite3").verbose();
+const { detectMood } = require("./mood");
 const app = express();
 const db = new sqlite3.Database("./memories.db");
 
@@ -27,22 +28,14 @@ CREATE TABLE IF NOT EXISTS memories (
   created_at TEXT
 )`);
 
-function detectMood(text) {
-  const t = text.toLowerCase();
-  if (t.includes("happy")) return "happy 😊";
-  if (t.includes("sad")) return "sad 😢";
-  if (t.includes("angry")) return "angry 😡";
-  return "neutral 😐";
-}
-
 app.get("/health", (_, res) => res.json({ status: "ok" }));
 
-app.post("/api/memories", (req, res) => {
+app.post("/api/memories", async (req, res) => {
   const { text, tags } = req.body;
   if (!text || !text.trim()) {
     return res.status(400).json({ error: "text is required" });
   }
-  const mood = detectMood(text);
+  const mood = await detectMood(text);
   const title = text.slice(0, 40);
 
   db.run(
