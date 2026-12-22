@@ -11,7 +11,7 @@ export default function App() {
         <header className="header">
           <img src="/images/logo.png" className="logo" alt="AI Memory Keeper logo" width="120" height="120" />
           <h1>Memory Keeper</h1>
-          <p className="subtitle">The moments. The memories. The pain. The happiness.</p>
+          <p className="subtitle">A gentle place to collect the moments that make you, you.</p>
         </header>
 
         <MemoryForm />
@@ -20,9 +20,7 @@ export default function App() {
         <MemoryList />
       </main>
 
-      <footer>
-        Founded by Preethi Regina  — Since 2025
-      </footer>
+      <footer>Made with care by Preethi Regina <span aria-hidden="true">·</span> Since 2025</footer>
     </div>
   );
 }
